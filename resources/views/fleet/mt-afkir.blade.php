@@ -112,11 +112,12 @@
         </div>
 
         <div class="table-scroll-wrapper">
-            <table class="afkir-table min-w-[1600px] text-left">
+            <table class="afkir-table min-w-[1700px] text-left">
                 <thead>
                     <tr class="border-b-2 border-slate-200 bg-slate-50">
                         <th class="w-14 border-r border-slate-200 px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-slate-500">No.</th>
                         <th class="border-r border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">Nopol</th>
+                        <th class="border-r border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">Kelompok</th>
                         <th class="border-r border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">Kapasitas</th>
                         <th class="border-r border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">Kepemilikan</th>
                         <th class="border-r border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-slate-500">Status</th>
@@ -133,10 +134,17 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($afkirData as $row)
+                    @forelse ($afkirData as $index => $row)
+                        @php
+                            $nopolFormatted = $row->nopol;
+                            if (preg_match('/^([A-Za-z]+)([0-9]+)([A-Za-z]*)$/', trim($row->nopol), $matches)) {
+                                $nopolFormatted = strtoupper($matches[1]) . ' ' . $matches[2] . (!empty($matches[3]) ? ' ' . strtoupper($matches[3]) : '');
+                            }
+                        @endphp
                         <tr class="border-b border-slate-200 transition hover:bg-blue-50/40">
-                            <td class="w-14 border-r border-slate-200 px-4 py-3 text-center text-xs font-semibold text-slate-500">{{ $loop->iteration }}</td>
-                            <td class="border-r border-slate-200 px-4 py-3 text-sm font-bold text-slate-800">{{ $row->nopol }}</td>
+                            <td class="w-14 border-r border-slate-200 px-4 py-3 text-center text-xs font-semibold text-slate-500">{{ $afkirData->firstItem() + $index }}</td>
+                            <td class="border-r border-slate-200 px-4 py-3 text-sm font-bold text-slate-800">{{ $nopolFormatted }}</td>
+                            <td class="border-r border-slate-200 px-4 py-3 text-xs text-slate-600">{{ $row->kelompok ?: '-' }}</td>
                             <td class="border-r border-slate-200 px-4 py-3 text-xs font-semibold text-slate-600">{{ $row->kapasitas }} KL</td>
                             <td class="border-r border-slate-200 px-4 py-3 text-xs text-slate-600">{{ $row->kepemilikan ?: '-' }}</td>
                             <td class="border-r border-slate-200 px-4 py-3">
@@ -192,6 +200,7 @@
                                     <button type="button" data-modal-target="modalEdit"
                                         data-update-url="{{ route('afkir.update', $row->id) }}"
                                         data-nopol="{{ $row->nopol }}" 
+                                        data-kelompok="{{ $row->kelompok }}"
                                         data-kapasitas="{{ $row->kapasitas }}"
                                         data-kepemilikan="{{ $row->kepemilikan }}"
                                         data-tahun-pembuatan="{{ $row->tahun_pembuatan ? \Carbon\Carbon::parse($row->tahun_pembuatan)->format('Y-m-d') : '' }}"
@@ -220,7 +229,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="15" class="px-4 py-12 text-center">
+                            <td colspan="16" class="px-4 py-12 text-center">
                                 <div class="flex flex-col items-center justify-center text-slate-400">
                                     <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
                                         <i class="fas fa-inbox text-xl"></i>
@@ -265,9 +274,8 @@
         .afkir-page .action-delete { color: #dc2626; border-color: #fecaca; }
         .afkir-page .action-delete:hover { background: #fef2f2; border-color: #fca5a5; }
         
-        /* Modal CSS tetap berada di scope .afkir-page */
-       .afkir-page .modal { position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
-.afkir-page .modal:not(.hidden) { display: flex; }
+        .afkir-page .modal { position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
+        .afkir-page .modal:not(.hidden) { display: flex; }
         .afkir-page .modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); }
         .afkir-page .modal-content { position: relative; z-index: 10; display: flex; width: 100%; max-width: 72rem; max-height: 92vh; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
         .afkir-page .modal-header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 1rem 1.5rem; background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
@@ -320,10 +328,19 @@
                             </div>
                         </div>
                         <div class="section-card">
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
                                 <div>
                                     <label class="form-label">Nopol</label>
                                     <input type="text" name="nopol" value="{{ old('nopol') }}" placeholder="Contoh: B 1234 ABC" required class="form-control">
+                                </div>
+                                <div>
+                                    <label class="form-label">Kelompok</label>
+                                    <select name="kelompok" required class="form-control">
+                                        <option value="">-- Pilih Kelompok --</option>
+                                        <option value="Reguler (Boyolali)" {{ old('kelompok') == 'Reguler (Boyolali)' ? 'selected' : '' }}>Reguler (Boyolali)</option>
+                                        <option value="CEPU" {{ old('kelompok') == 'CEPU' ? 'selected' : '' }}>CEPU</option>
+                                        <option value="PTO" {{ old('kelompok') == 'PTO' ? 'selected' : '' }}>PTO</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label class="form-label">Kapasitas (KL)</label>
@@ -480,10 +497,19 @@
                             </div>
                         </div>
                         <div class="section-card">
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
                                 <div>
                                     <label class="form-label">Nopol</label>
                                     <input id="edit_nopol" type="text" name="nopol" required class="form-control">
+                                </div>
+                                <div>
+                                    <label class="form-label">Kelompok</label>
+                                    <select id="edit_kelompok" name="kelompok" required class="form-control">
+                                        <option value="">-- Pilih Kelompok --</option>
+                                        <option value="Reguler (Boyolali)">Reguler (Boyolali)</option>
+                                        <option value="CEPU">CEPU</option>
+                                        <option value="PTO">PTO</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label class="form-label">Kapasitas (KL)</label>
@@ -647,6 +673,7 @@
 
                 editForm.action = updateUrl;
                 setValue('edit_nopol', data.nopol);
+                setValue('edit_kelompok', data.kelompok);
                 setValue('edit_kapasitas', data.kapasitas);
                 setValue('edit_kepemilikan', data.kepemilikan);
                 setValue('edit_tahun_pembuatan', data.tahunPembuatan);
@@ -667,7 +694,6 @@
 
             // Event Delegation untuk mendengarkan klik di seluruh halaman
             document.addEventListener('click', function(event) {
-                // Handle tombol buka Modal (baik Tambah maupun Edit)
                 const targetBtn = event.target.closest('[data-modal-target]');
                 if (targetBtn) {
                     const targetId = targetBtn.getAttribute('data-modal-target');
@@ -678,14 +704,12 @@
                     }
                 }
 
-                // Handle tombol tutup Modal (tombol Batal, Tanda Silang, atau area abu-abu backdrop)
                 const closeBtn = event.target.closest('[data-modal-close]');
                 if (closeBtn) {
                     closeAllModals();
                 }
             });
 
-            // Tutup modal saat menekan tombol ESC di keyboard
             document.addEventListener('keydown', function(event) {
                 if (event.key === 'Escape') {
                     closeAllModals();
@@ -694,5 +718,5 @@
         });
     </script>
 
-</div> <!-- TAG PENUTUP UTAMA .afkir-page DIPINDAHKAN KE SINI -->
+</div>
 @endsection

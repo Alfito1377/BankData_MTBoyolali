@@ -4,118 +4,116 @@
 @section('subtitle', 'Manajemen daftar seluruh armada logistik')
 
 @section('content')
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+    <div class="mb-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        <div class="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
 
-        <div class="mb-6 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-            <div class="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-
-                <div class="flex items-center gap-4 shrink-0">
-                    <div
-                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-4 ring-blue-50/60">
-                        <i class="fas fa-truck-moving text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-bold tracking-tight text-slate-800">Tabel Armada Aktif</h4>
-                        <p class="mt-0.5 text-sm text-slate-500">Daftar seluruh armada logistik yang beroperasi.</p>
-                    </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-4 ring-red-50/60">
+                    <i class="fas fa-truck-moving text-lg"></i>
                 </div>
+                <div>
+                    <h4 class="text-lg font-bold tracking-tight text-slate-800">Tabel Armada Aktif</h4>
+                    <p class="mt-0.5 text-sm text-slate-500">Daftar seluruh armada logistik yang beroperasi.</p>
+                </div>
+            </div>
 
-                <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
+            <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
 
-                    <form action="{{ route('bank-data.index') }}" method="GET"
-                        class="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:w-auto">
+                <form action="{{ route('bank-data.index') }}" method="GET"
+                    class="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:w-auto">
 
-                        <div class="relative w-full sm:w-64">
-                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                <i class="fas fa-search text-sm text-slate-400"></i>
-                            </div>
-
-                            <input type="text" name="search" value="{{ request('search') }}"
-                                placeholder="Cari nomor polisi..."
-                                class="block w-full rounded-xl border border-slate-200 bg-white
-                       py-2.5 pl-10 pr-3 text-sm text-slate-700
-                       placeholder:text-slate-400
-                       outline-none shadow-none
-                       focus:border-emerald-500
-                       focus:outline-none
-                       focus:ring-0">
+                    <div class="relative w-full sm:w-64">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="fas fa-search text-sm text-slate-400"></i>
                         </div>
 
-                        <div class="relative w-full sm:w-64">
-
-                            <select name="transportir" onchange="this.form.submit()"
-                                class="block w-full appearance-none rounded-xl
-                       border border-slate-200 bg-white
-                       px-4 py-2.5 pr-10 text-sm text-slate-700
-                       outline-none shadow-none
-                       focus:border-emerald-500
-                       focus:outline-none
-                       focus:ring-0">
-
-                                <option value="">Semua Perusahaan</option>
-
-                                @foreach ($listTransportir as $transportir)
-                                    @php
-                                        $total = $jumlahArmada[$transportir->nama] ?? 0;
-                                    @endphp
-
-                                    <option value="{{ $transportir->nama }}"
-                                        {{ request('transportir') == $transportir->nama ? 'selected' : '' }}>
-                                        {{ $transportir->nama }} ({{ $total }} Armada)
-                                    </option>
-                                @endforeach
-
-                            </select>
-
-                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                                <i class="fas fa-chevron-down text-xs text-slate-400"></i>
-                            </div>
-
-                        </div>
-
-
-                        <button type="submit"
-                            class="inline-flex shrink-0 items-center justify-center gap-2
-                   rounded-xl border-0
-                   bg-emerald-600 px-4 py-2.5
-                   text-sm font-medium text-white
-                   shadow-none
-                   outline-none
-                   transition-colors
-                   hover:bg-emerald-700
+                        <input type="text" name="search" value="{{ request('search') }}"
+                            placeholder="Cari nomor polisi..."
+                            class="block w-full rounded-xl border border-slate-200 bg-white
+                   py-2.5 pl-10 pr-3 text-sm text-slate-700
+                   placeholder:text-slate-400
+                   outline-none shadow-none
+                   focus:border-emerald-500
                    focus:outline-none
-                   focus:ring-0
-                   active:bg-emerald-800">
+                   focus:ring-0">
+                    </div>
 
-                            <i class="fas fa-search text-xs"></i>
-                            <span>Cari</span>
-                        </button>
+                    <div class="relative w-full sm:w-64">
+
+                        <select name="transportir" onchange="this.form.submit()"
+                            class="block w-full appearance-none rounded-xl
+                    border border-slate-200 bg-white
+                    px-4 py-2.5 pr-10 text-sm text-slate-700
+                    outline-none shadow-none
+                    focus:border-emerald-500
+                    focus:outline-none
+                    focus:ring-0">
+
+                            <option value="">Semua Perusahaan</option>
+
+                            @foreach ($listTransportir as $transportir)
+                                @php
+                                    $total = $jumlahArmada[$transportir->nama] ?? 0;
+                                @endphp
+
+                                <option value="{{ $transportir->nama }}"
+                                    {{ request('transportir') == $transportir->nama ? 'selected' : '' }}>
+                                    {{ $transportir->nama }} ({{ $total }} Armada)
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                            <i class="fas fa-chevron-down text-xs text-slate-400"></i>
+                        </div>
+
+                    </div>
 
 
-                        @if (request('search') || request('transportir'))
-                            <a href="{{ route('bank-data.index') }}" title="Reset Pencarian"
-                                class="inline-flex h-[42px] w-[42px] shrink-0
-                       items-center justify-center
-                       rounded-xl border border-slate-200
-                       bg-white text-slate-500
-                       shadow-none
-                       outline-none
-                       transition-colors
-                       hover:border-red-200
-                       hover:bg-red-50
-                       hover:text-red-500
-                       focus:outline-none
-                       focus:ring-0">
+                    <button type="submit"
+                        class="inline-flex shrink-0 items-center justify-center gap-2
+                 rounded-xl border-0
+                 bg-emerald-600 px-4 py-2.5
+                 text-sm font-medium text-white
+                 shadow-none
+                 outline-none
+                 transition-colors
+                 hover:bg-emerald-700
+                 focus:outline-none
+                 focus:ring-0
+                 active:bg-emerald-800">
 
-                                <i class="fas fa-times text-xs"></i>
-                            </a>
-                        @endif
-
-                    </form>
+                        <i class="fas fa-search text-xs"></i>
+                        <span>Cari</span>
+                    </button>
 
 
-                    <button type="button" data-modal-target="modalTambah"
-                        class="inline-flex w-full shrink-0 items-center justify-center gap-2
+                    @if (request('search') || request('transportir'))
+                        <a href="{{ route('bank-data.index') }}" title="Reset Pencarian"
+                            class="inline-flex h-[42px] w-[42px] shrink-0
+                        items-center justify-center
+                        rounded-xl border border-slate-200
+                        bg-white text-slate-500
+                        shadow-none
+                        outline-none
+                        transition-colors
+                        hover:border-red-200
+                        hover:bg-red-50
+                        hover:text-red-500
+                        focus:outline-none
+                        focus:ring-0">
+
+                            <i class="fas fa-times text-xs"></i>
+                        </a>
+                    @endif
+
+                </form>
+
+
+                <button type="button" data-modal-target="modalTambah"
+                    class="inline-flex w-full shrink-0 items-center justify-center gap-2
                rounded-xl border-0
                bg-blue-600 px-5 py-2.5
                text-sm font-medium text-white
@@ -128,210 +126,218 @@
                active:bg-blue-800
                sm:w-auto">
 
-                        <i class="fas fa-plus text-xs"></i>
-                        <span>Tambah Data</span>
+                    <i class="fas fa-plus text-xs"></i>
+                    <span>Tambah Data</span>
 
-                    </button>
+                </button>
 
+            </div>
+        </div>
+    </div>
+
+    @if (request('search') || request('transportir'))
+        <div class="mb-5 border-t border-slate-100 bg-slate-50/50 px-5 py-3.5 sm:px-6">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+                    <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+                    <span>Menampilkan hasil filter untuk:</span>
+                    @if (request('search'))
+                        <span class="font-semibold text-slate-700">"{{ request('search') }}"</span>
+                    @endif
+                    @if (request('search') && request('transportir'))
+                        <span>&</span>
+                    @endif
+                    @if (request('transportir'))
+                        <span class="font-semibold text-slate-700">Perusahaan: "{{ request('transportir') }}"</span>
+                    @endif
+                </div>
+                <a href="{{ route('bank-data.index') }}"
+                    class="text-xs font-medium text-emerald-600 transition hover:text-emerald-700 hover:underline">
+                    Bersihkan filter
+                </a>
+            </div>
+        </div>
+    @endif
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex min-h-[64px] items-center border-b border-slate-200 px-5 py-4">
+            <div class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <i class="fas fa-list text-sm"></i>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-slate-800">Bank Data Armada</h5>
+                    <span class="mt-0.5 block text-xs text-slate-400">Informasi kendaraan dan status peremajaan</span>
                 </div>
             </div>
         </div>
 
-        @if (request('search') || request('transportir'))
-            <div class="mb-5 border-t border-slate-100 bg-slate-50/50 px-5 py-3.5 sm:px-6">
-                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                        <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-                        <span>Menampilkan hasil filter untuk:</span>
-                        @if (request('search'))
-                            <span class="font-semibold text-slate-700">"{{ request('search') }}"</span>
-                        @endif
-                        @if (request('search') && request('transportir'))
-                            <span>&</span>
-                        @endif
-                        @if (request('transportir'))
-                            <span class="font-semibold text-slate-700">Perusahaan: "{{ request('transportir') }}"</span>
-                        @endif
-                    </div>
-                    <a href="{{ route('bank-data.index') }}"
-                        class="text-xs font-medium text-emerald-600 transition hover:text-emerald-700 hover:underline">
-                        Bersihkan filter
-                    </a>
-                </div>
+        <div class="table-scroll-info">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-arrows-alt-h"></i>
+                <span>Geser ke kanan untuk melihat data lainnya</span>
+            </div>
+        </div>
+
+        <div class="table-scroll-wrapper">
+            <table class="bank-data-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>No. Polisi</th>
+                        <th>Kelompok</th>
+                        <th>Kapasitas (KL)</th>
+                        <th>Transportir</th>
+                        <th>Status</th>
+                        <th>Tahun Trailer</th>
+                        <th>Tahun STNK (Head)</th>
+                        <th>Umur Trailer</th>
+                        <th>Umur Head</th>
+                        <th>Peringatan Afkir Trailer</th>
+                        <th>Peringatan Afkir Head</th>
+                        <th>Merek</th>
+                        <th>Type</th>
+                        <th>Kategori</th>
+                        <th>Pabrikan Trailer</th>
+                        <th>Material Tangki</th>
+                        <th>Kompartemen</th>
+                        <th>Status Asuransi</th>
+                        <th>Aktif / Tidak Aktif</th>
+                        <th>Ket Dispen</th>
+                        <th>Keterangan</th>
+                        <th>Ket Euro</th>
+                        <th>Kompensator</th>
+                        <th>Tgl Operasi</th>
+                        <th class="action-column">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($bankData as $index => $row)
+                        @php
+                            // Format Nopol agar diberi spasi (contoh: B9494TEI menjadi B 9494 TEI)
+                            $nopolFormatted = $row->nopol;
+                            if (preg_match('/^([A-Za-z]+)([0-9]+)([A-Za-z]*)$/', trim($row->nopol), $matches)) {
+                                $nopolFormatted = strtoupper($matches[1]) . ' ' . $matches[2] . (!empty($matches[3]) ? ' ' . strtoupper($matches[3]) : '');
+                            }
+                        @endphp
+                        <tr>
+                            <td class="text-center number-column">{{ $bankData->firstItem() + $index }}</td>
+                            <td class="nopol-column">{{ $nopolFormatted }}</td>
+                            <td>{{ $row->kelompok ?? '-' }}</td>
+                            <td class="text-center">{{ $row->kapasitas }} KL</td>
+                            <td>{{ $row->transportir }}</td>
+                            <td>
+                                <span class="badge badge-gray">{{ $row->status ?? '-' }}</span>
+                            </td>
+                            <td>{{ $row->tahun_pembuatan_trailer ? \Carbon\Carbon::parse($row->tahun_pembuatan_trailer)->format('d/m/Y') : '-' }}
+                            </td>
+                            <td>{{ $row->tahun_stnk_head ? \Carbon\Carbon::parse($row->tahun_stnk_head)->format('d/m/Y') : '-' }}
+                            </td>
+
+                            <td>
+                                @if ($row->tahun_pembuatan_trailer)
+                                    @php $umurTrailer = \Carbon\Carbon::parse($row->tahun_pembuatan_trailer)->diff(now()); @endphp
+                                    {{ $umurTrailer->y }} Thn {{ $umurTrailer->m }} Bln
+                                @else
+                                    -
+                                @endif
+                            </td>
+
+                            <td>
+                                @if ($row->tahun_stnk_head)
+                                    @php $umurHead = \Carbon\Carbon::parse($row->tahun_stnk_head)->diff(now()); @endphp
+                                    {{ $umurHead->y }} Thn {{ $umurHead->m }} Bln
+                                @else
+                                    -
+                                @endif
+                            </td>
+
+                            <td>
+                                @php
+                                    $peringatanTrailer = $row->peringatan_afkir_trailer;
+                                    $classTrailer = $peringatanTrailer['class'] ?? 'success';
+                                    $badgeTrailer = match ($classTrailer) {
+                                        'danger' => 'badge-red',
+                                        'warning' => 'badge-yellow',
+                                        default => 'badge-green',
+                                    };
+                                @endphp
+                                <span
+                                    class="badge {{ $badgeTrailer }}">{{ $peringatanTrailer['label'] ?? '-' }}</span>
+                            </td>
+
+                            <td>
+                                @php
+                                    $peringatanHead = $row->peringatan_afkir_head;
+                                    $classHead = $peringatanHead['class'] ?? 'success';
+                                    $badgeHead = match ($classHead) {
+                                        'danger' => 'badge-red',
+                                        'warning' => 'badge-yellow',
+                                        default => 'badge-green',
+                                    };
+                                @endphp
+                                <span class="badge {{ $badgeHead }}">{{ $peringatanHead['label'] ?? '-' }}</span>
+                            </td>
+
+                            <td>{{ $row->merek ?? '-' }}</td>
+                            <td>{{ $row->type ?? '-' }}</td>
+                            <td>{{ $row->kategori ?? '-' }}</td>
+                            <td>{{ $row->pabrikan_trailer ?? '-' }}</td>
+                            <td>{{ $row->material_tangki ?? '-' }}</td>
+                            <td class="text-center">{{ $row->jumlah_kompartemen ?? '-' }}</td>
+                            <td>{{ $row->status_asuransi ?? '-' }}</td>
+                            <td>
+                                @if ($row->aktif_tidak_aktif === 'Aktif')
+                                    <span class="badge badge-green">Aktif</span>
+                                @else
+                                    <span class="badge badge-gray">{{ $row->aktif_tidak_aktif ?? '-' }}</span>
+                                @endif
+                            </td>
+                            <td>{{ $row->keterangan_dispen ?? '-' }}</td>
+                            <td>{{ $row->keterangan ?? '-' }}</td>
+                            <td>{{ $row->keterangan_euro ?? '-' }}</td>
+                            <td>{{ $row->kompensator_fifth_wheel ?? '-' }}</td>
+                            <td>{{ $row->tanggal_operasi_awal ? \Carbon\Carbon::parse($row->tanggal_operasi_awal)->format('d/m/Y') : '-' }}
+                            </td>
+
+                            <td class="action-column">
+                                <div class="action-wrapper">
+                                    <button type="button" data-modal-target="modalEdit{{ $row->id }}"
+                                        title="Edit Data" class="action-button action-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <form action="{{ route('bank-data.destroy', $row->id) }}" method="POST"
+                                        class="inline"
+                                        onsubmit="return confirm('Apakah Anda yakin ingin menghapus data armada {{ $row->nopol }}?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="action-button action-delete" title="Hapus">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="26" class="empty-data">
+                                <div class="flex flex-col items-center justify-center py-12">
+                                    <div class="empty-icon"><i class="fas fa-truck"></i></div>
+                                    <p class="mt-3 text-sm font-medium text-slate-500">Belum ada data armada.</p>
+                                    <span class="mt-1 text-xs text-slate-400">Data armada akan muncul di sini.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if ($bankData->hasPages())
+            <div class="border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
+                {{ $bankData->links() }}
             </div>
         @endif
-
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="flex min-h-[64px] items-center border-b border-slate-200 px-5 py-4">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                        <i class="fas fa-list text-sm"></i>
-                    </div>
-                    <div>
-                        <h5 class="text-sm font-bold text-slate-800">Bank Data Armada</h5>
-                        <span class="mt-0.5 block text-xs text-slate-400">Informasi kendaraan dan status peremajaan</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="table-scroll-info">
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-arrows-alt-h"></i>
-                    <span>Geser ke kanan untuk melihat data lainnya</span>
-                </div>
-            </div>
-
-            <div class="table-scroll-wrapper">
-                <table class="bank-data-table">
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>No. Polisi</th>
-                            <th>Kapasitas (KL)</th>
-                            <th>Transportir</th>
-                            <th>Status</th>
-                            <th>Tahun Trailer</th>
-                            <th>Tahun STNK (Head)</th>
-                            <th>Umur Trailer</th>
-                            <th>Umur Head</th>
-                            <th>Peringatan Afkir Trailer</th>
-                            <th>Peringatan Afkir Head</th>
-                            <th>Merek</th>
-                            <th>Type</th>
-                            <th>Kategori</th>
-                            <th>Pabrikan Trailer</th>
-                            <th>Material Tangki</th>
-                            <th>Kompartemen</th>
-                            <th>Status Asuransi</th>
-                            <th>Aktif / Tidak Aktif</th>
-                            <th>Ket Dispen</th>
-                            <th>Keterangan</th>
-                            <th>Ket Euro</th>
-                            <th>Kompensator</th>
-                            <th>Tgl Operasi</th>
-                            <th class="action-column">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($bankData as $index => $row)
-                            <tr>
-                                <td class="text-center number-column">{{ $bankData->firstItem() + $index }}</td>
-                                <td class="nopol-column">{{ $row->nopol }}</td>
-                                <td class="text-center">{{ $row->kapasitas }} KL</td>
-                                <td>{{ $row->transportir }}</td>
-                                <td>
-                                    <span class="badge badge-gray">{{ $row->status ?? '-' }}</span>
-                                </td>
-                                <td>{{ $row->tahun_pembuatan_trailer ? \Carbon\Carbon::parse($row->tahun_pembuatan_trailer)->format('d/m/Y') : '-' }}
-                                </td>
-                                <td>{{ $row->tahun_stnk_head ? \Carbon\Carbon::parse($row->tahun_stnk_head)->format('d/m/Y') : '-' }}
-                                </td>
-
-                                <td>
-                                    @if ($row->tahun_pembuatan_trailer)
-                                        @php $umurTrailer = \Carbon\Carbon::parse($row->tahun_pembuatan_trailer)->diff(now()); @endphp
-                                        {{ $umurTrailer->y }} Thn {{ $umurTrailer->m }} Bln
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-
-                                <td>
-                                    @if ($row->tahun_stnk_head)
-                                        @php $umurHead = \Carbon\Carbon::parse($row->tahun_stnk_head)->diff(now()); @endphp
-                                        {{ $umurHead->y }} Thn {{ $umurHead->m }} Bln
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-
-                                <td>
-                                    @php
-                                        $peringatanTrailer = $row->peringatan_afkir_trailer;
-                                        $classTrailer = $peringatanTrailer['class'] ?? 'success';
-                                        $badgeTrailer = match ($classTrailer) {
-                                            'danger' => 'badge-red',
-                                            'warning' => 'badge-yellow',
-                                            default => 'badge-green',
-                                        };
-                                    @endphp
-                                    <span
-                                        class="badge {{ $badgeTrailer }}">{{ $peringatanTrailer['label'] ?? '-' }}</span>
-                                </td>
-
-                                <td>
-                                    @php
-                                        $peringatanHead = $row->peringatan_afkir_head;
-                                        $classHead = $peringatanHead['class'] ?? 'success';
-                                        $badgeHead = match ($classHead) {
-                                            'danger' => 'badge-red',
-                                            'warning' => 'badge-yellow',
-                                            default => 'badge-green',
-                                        };
-                                    @endphp
-                                    <span class="badge {{ $badgeHead }}">{{ $peringatanHead['label'] ?? '-' }}</span>
-                                </td>
-
-                                <td>{{ $row->merek ?? '-' }}</td>
-                                <td>{{ $row->type ?? '-' }}</td>
-                                <td>{{ $row->kategori ?? '-' }}</td>
-                                <td>{{ $row->pabrikan_trailer ?? '-' }}</td>
-                                <td>{{ $row->material_tangki ?? '-' }}</td>
-                                <td class="text-center">{{ $row->jumlah_kompartemen ?? '-' }}</td>
-                                <td>{{ $row->status_asuransi ?? '-' }}</td>
-                                <td>
-                                    @if ($row->aktif_tidak_aktif === 'Aktif')
-                                        <span class="badge badge-green">Aktif</span>
-                                    @else
-                                        <span class="badge badge-gray">{{ $row->aktif_tidak_aktif ?? '-' }}</span>
-                                    @endif
-                                </td>
-                                <td>{{ $row->keterangan_dispen ?? '-' }}</td>
-                                <td>{{ $row->keterangan ?? '-' }}</td>
-                                <td>{{ $row->keterangan_euro ?? '-' }}</td>
-                                <td>{{ $row->kompensator_fifth_wheel ?? '-' }}</td>
-                                <td>{{ $row->tanggal_operasi_awal ? \Carbon\Carbon::parse($row->tanggal_operasi_awal)->format('d/m/Y') : '-' }}
-                                </td>
-
-                                <td class="action-column">
-                                    <div class="action-wrapper">
-                                        <button type="button" data-modal-target="modalEdit{{ $row->id }}"
-                                            title="Edit Data" class="action-button action-edit">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <form action="{{ route('bank-data.destroy', $row->id) }}" method="POST"
-                                            class="inline"
-                                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus data armada {{ $row->nopol }}?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="action-button action-delete" title="Hapus">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="25" class="empty-data">
-                                    <div class="flex flex-col items-center justify-center py-12">
-                                        <div class="empty-icon"><i class="fas fa-truck"></i></div>
-                                        <p class="mt-3 text-sm font-medium text-slate-500">Belum ada data armada.</p>
-                                        <span class="mt-1 text-xs text-slate-400">Data armada akan muncul di sini.</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            @if ($bankData->hasPages())
-                <div class="border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
-                    {{ $bankData->links() }}
-                </div>
-            @endif
-        </div>
     </div>
 
     @foreach ($bankData as $row)
@@ -364,6 +370,15 @@
                                         <label class="form-label">No. Polisi</label>
                                         <input type="text" name="nopol" class="form-input"
                                             value="{{ $row->nopol }}" required>
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Kelompok</label>
+                                        <select name="kelompok" class="form-select select2-field" required>
+                                            <option value="">-- Pilih Kelompok --</option>
+                                            <option value="Reguler (Boyolali)" {{ $row->kelompok == 'Reguler (Boyolali)' ? 'selected' : '' }}>Reguler (Boyolali)</option>
+                                            <option value="CEPU" {{ $row->kelompok == 'CEPU' ? 'selected' : '' }}>CEPU</option>
+                                            <option value="PTO" {{ $row->kelompok == 'PTO' ? 'selected' : '' }}>PTO</option>
+                                        </select>
                                     </div>
                                     <div>
                                         <label class="form-label">Kapasitas (KL)</label>
@@ -509,7 +524,7 @@
                                     <div>
                                         <label class="form-label">Tahun STNK (Head)</label>
                                         <input type="date" name="tahun_stnk_head" class="form-input" 
-    value="{{ $row->tahun_stnk_head ? \Carbon\Carbon::parse($row->tahun_stnk_head)->format('Y-m-d') : '' }}" required>
+                                            value="{{ $row->tahun_stnk_head ? \Carbon\Carbon::parse($row->tahun_stnk_head)->format('Y-m-d') : '' }}" required>
                                     </div>
                                 </div>
                             </div>
@@ -563,7 +578,7 @@
                                     <div>
                                         <label class="form-label">Tanggal Operasi Awal</label>
                                         <input type="date" name="tanggal_operasi_awal" class="form-input" 
-    value="{{ $row->tanggal_operasi_awal ? \Carbon\Carbon::parse($row->tanggal_operasi_awal)->format('Y-m-d') : '' }}">
+                                            value="{{ $row->tanggal_operasi_awal ? \Carbon\Carbon::parse($row->tanggal_operasi_awal)->format('Y-m-d') : '' }}">
                                     </div>
                                     <div>
                                         <label class="form-label">Kompensator Fifth Wheel</label>
@@ -622,6 +637,15 @@
                                 <div>
                                     <label class="form-label">No. Polisi</label>
                                     <input type="text" name="nopol" class="form-input" required>
+                                </div>
+                                <div>
+                                    <label class="form-label">Kelompok</label>
+                                    <select name="kelompok" class="form-select select2-field" required>
+                                        <option value="">-- Pilih Kelompok --</option>
+                                        <option value="Reguler (Boyolali)">Reguler (Boyolali)</option>
+                                        <option value="CEPU">CEPU</option>
+                                        <option value="PTO">PTO</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label class="form-label">Kapasitas (KL)</label>
@@ -699,18 +723,17 @@
                                         @endforeach
                                     </select>
                                 </div>
-                              <div>
-                                        <label class="form-label">Type</label>
-                                        <select name="type" class="form-select select2-field" required>
-                                            <option value="">-- Pilih Type --</option>
-                                            @foreach ($typeKendaran as $type)
-                                                <option value="{{ $type->nama_kendaraan }}"
-                                                    {{ old('type', $row->type ?? '') == $type->nama_kendaraan ? 'selected' : '' }}>
-                                                    {{ $type->nama_kendaraan }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                
+                                <div>
+                                    <label class="form-label">Type</label>
+                                    <select name="type" class="form-select select2-field" required>
+                                        <option value="">-- Pilih Type --</option>
+                                        @foreach ($typeKendaran as $type)
+                                            <option value="{{ $type->nama_kendaraan }}"
+                                                {{ old('type', $row->type ?? '') == $type->nama_kendaraan ? 'selected' : '' }}>
+                                                {{ $type->nama_kendaraan }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                                 <div>
                                     <label class="form-label">Nomor Mesin</label>
                                     <input type="text" name="nomor_mesin" class="form-input" required>

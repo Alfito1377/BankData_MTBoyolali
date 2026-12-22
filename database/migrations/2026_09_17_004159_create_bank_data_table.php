@@ -28,7 +28,7 @@ return new class extends Migration {
             // 2. TAMBAHKAN nullable() pada field ini agar bisa dikosongkan
             $table->string('keterangan_dispen')->nullable();
             $table->string('keterangan')->nullable();
-            $table->string('keterangan_euro'); // (Bila Euro juga boleh kosong, tambahkan ->nullable() juga)
+            $table->string('keterangan_euro')->nullable(); // (Bila Euro juga boleh kosong, tambahkan ->nullable() juga)
             $table->string('kompensator_fifth_wheel')->nullable();
             $table->date('tanggal_operasi_awal')->nullable();
             
